@@ -2,7 +2,7 @@
 
 A production-ready conversational BI agent that lets founders ask natural language
 business questions and get data-driven answers pulled live from monday.com boards —
-powered by Claude AI.
+powered by Google Gemini AI.
 
 ---
 
@@ -16,7 +16,7 @@ powered by Claude AI.
                    │
 ┌──────────────────▼──────────────────────────────────────┐
 │              BIAgent  (agent.py)                         │
-│  claude-opus-4-6 · conversation history · system prompt  │
+│  gemini-1.5-pro · conversation history · system prompt   │
 └──────────────────┬──────────────────────────────────────┘
                    │
 ┌──────────────────▼──────────────────────────────────────┐
@@ -63,7 +63,7 @@ powered by Claude AI.
 pip install -r requirements.txt
 
 # 2. Set environment variables (or use .streamlit/secrets.toml below)
-export ANTHROPIC_API_KEY="sk-ant-..."
+export GEMINI_API_KEY="AIza..."
 
 # 3. Run
 streamlit run app.py
@@ -72,8 +72,8 @@ streamlit run app.py
 ### Local secrets file
 Create `.streamlit/secrets.toml`:
 ```toml
-ANTHROPIC_API_KEY = "sk-ant-api03-..."
-MONDAY_API_TOKEN  = "eyJhbGci..."   # optional: pre-fill the sidebar token
+GEMINI_API_KEY   = "AIza..."
+MONDAY_API_TOKEN = "eyJhbGci..."   # optional: pre-fill the sidebar token
 ```
 
 ---
@@ -97,10 +97,10 @@ git push -u origin main
 ### Step 3 — Add Secrets
 In Streamlit Cloud dashboard → **Settings** → **Secrets**:
 ```toml
-ANTHROPIC_API_KEY = "sk-ant-api03-..."
+GEMINI_API_KEY = "AIza..."
 ```
 
-> **Note:** The Anthropic API key is loaded from deployment secrets only.
+> **Note:** The Gemini API key is loaded from deployment secrets only.
 > Evaluators only need to enter their own monday.com API token in the sidebar.
 
 ---
@@ -111,7 +111,7 @@ ANTHROPIC_API_KEY = "sk-ant-api03-..."
 skylark-bi-agent/
 ├── app.py              # Streamlit UI — chat, sidebar, metrics dashboard
 ├── monday_client.py    # monday.com GraphQL API wrapper with pagination
-├── agent.py            # Claude-powered BIAgent with conversation memory
+├── agent.py            # Gemini-powered BIAgent with conversation memory
 ├── data_processor.py   # Cleaning, normalisation & agent summary builder
 ├── config.py           # Constants (model, board names, token limits)
 ├── requirements.txt    # Python dependencies
